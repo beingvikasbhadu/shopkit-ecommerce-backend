@@ -1,18 +1,9 @@
 import { api, renderShell, getConfig, mergeGuestCart, params, showError, busy, $ } from '../app.js';
 
-await renderShell();
-const config = await getConfig();
+// Wire the form first, before any network call, so an early click never falls back to a plain form submit.
 const next = (params.get('next') || '').startsWith('/') && !params.get('next').startsWith('//') ? params.get('next') : null;
 if (next) $('#signup-link').href = `/signup.html?next=${encodeURIComponent(next)}`;
 if (params.get('error')) showError($('#msg'), new Error(params.get('error')));
-
-document.querySelectorAll('[data-provider]').forEach((a) => {
-  if (!config.login[a.dataset.provider]) {
-    a.classList.add('disabled');
-    a.title = 'Add OAuth keys in .env to enable';
-    a.insertAdjacentHTML('beforeend', ' <span class="muted small">(needs keys)</span>');
-  }
-});
 
 const DEMO = { customer: ['demo@shopkit.test', 'Demo@12345'], admin: ['admin@shopkit.test', 'Admin@12345'] };
 document.querySelectorAll('[data-fill]').forEach((b) =>
@@ -33,4 +24,14 @@ $('#form').addEventListener('submit', (e) => {
       showError($('#msg'), err);
     }
   });
+});
+
+await renderShell();
+const config = await getConfig();
+document.querySelectorAll('[data-provider]').forEach((a) => {
+  if (!config.login[a.dataset.provider]) {
+    a.classList.add('disabled');
+    a.title = 'Add OAuth keys in .env to enable';
+    a.insertAdjacentHTML('beforeend', ' <span class="muted small">(needs keys)</span>');
+  }
 });

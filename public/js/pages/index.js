@@ -1,13 +1,13 @@
 import { api, renderShell, money, esc, tile, stockBadge, addToCart, mergeGuestCart, toast, $ } from '../app.js';
 
-const me = await renderShell();
-if (me) $('.hint').hidden = true;
-
 $('#demo-login').addEventListener('click', async () => {
   await api('/auth/login', { method: 'POST', body: { email: 'demo@shopkit.test', password: 'Demo@12345' } });
   await mergeGuestCart();
   location.reload();
 });
+
+const me = await renderShell();
+if (me) $('.hint').hidden = true;
 
 const { products } = await api('/products');
 const grid = $('#products');

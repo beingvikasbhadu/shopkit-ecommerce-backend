@@ -1,16 +1,8 @@
 import { api, renderShell, getConfig, mergeGuestCart, params, showError, busy, $ } from '../app.js';
 
-await renderShell();
-const config = await getConfig();
+// Wire the form first, before any network call, so an early click never falls back to a plain form submit.
 const next = (params.get('next') || '').startsWith('/') && !params.get('next').startsWith('//') ? params.get('next') : null;
 if (next) $('#login-link').href = `/login.html?next=${encodeURIComponent(next)}`;
-
-document.querySelectorAll('[data-provider]').forEach((a) => {
-  if (!config.login[a.dataset.provider]) {
-    a.classList.add('disabled');
-    a.insertAdjacentHTML('beforeend', ' <span class="muted small">(needs keys)</span>');
-  }
-});
 
 $('#form').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -23,4 +15,13 @@ $('#form').addEventListener('submit', (e) => {
       showError($('#msg'), err);
     }
   });
+});
+
+await renderShell();
+const config = await getConfig();
+document.querySelectorAll('[data-provider]').forEach((a) => {
+  if (!config.login[a.dataset.provider]) {
+    a.classList.add('disabled');
+    a.insertAdjacentHTML('beforeend', ' <span class="muted small">(needs keys)</span>');
+  }
 });

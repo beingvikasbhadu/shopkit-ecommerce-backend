@@ -46,6 +46,8 @@ else {
     });
   });
 
+  document.querySelectorAll('form button[disabled]').forEach((b) => (b.disabled = false));
+
   $('#logout').addEventListener('click', async () => {
     await api('/auth/logout', { method: 'POST' });
     location.href = '/';

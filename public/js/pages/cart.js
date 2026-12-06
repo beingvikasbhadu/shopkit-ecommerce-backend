@@ -54,7 +54,7 @@ function checkoutForm(cart) {
     )
     .join('');
   return `
-    <form id="checkout" novalidate>
+    <form id="checkout" method="post" novalidate>
       <h3 style="margin-top:20px">Shipping</h3>
       <div class="alert" id="co-msg" hidden></div>
       <label for="name">Full name</label><input id="name" required value="${esc(me.name)}">

@@ -22,7 +22,7 @@
   </div>
   <section data-panel="orders" class="card" id="orders"></section>
   <section data-panel="profile" class="card" hidden>
-    <form id="profile-form" style="max-width:520px">
+    <form id="profile-form" method="post" style="max-width:520px">
       <div class="alert" id="profile-msg" hidden></div>
       <label for="p-email">Email</label>
       <input id="p-email" disabled>
@@ -33,11 +33,11 @@
       <label for="p-address">Default shipping address</label>
       <textarea id="p-address" name="address"></textarea>
       <p class="small muted" id="linked"></p>
-      <button class="btn">Save changes</button>
+      <button class="btn" disabled>Save changes</button>
     </form>
   </section>
   <section data-panel="security" class="card" hidden>
-    <form id="pw-form" style="max-width:420px">
+    <form id="pw-form" method="post" style="max-width:420px">
       <div class="alert" id="pw-msg" hidden></div>
       <div id="current-wrap">
         <label for="current">Current password</label>
@@ -45,7 +45,7 @@
       </div>
       <label for="new">New password</label>
       <input id="new" type="password" autocomplete="new-password" minlength="8">
-      <button class="btn" style="margin-top:16px">Update password</button>
+      <button class="btn" style="margin-top:16px" disabled>Update password</button>
     </form>
   </section>
   <section data-panel="inbox" hidden>
