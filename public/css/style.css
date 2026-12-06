@@ -164,3 +164,4 @@ footer { text-align: center; font-size: 13px; color: var(--muted); padding: 24px
 }
 .btn.disabled { opacity: 0.6; }
 .email .body td { padding: 6px 0; border-bottom: 0; }
+.hint button:disabled { opacity: 0.5; cursor: default; }

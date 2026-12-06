@@ -11,6 +11,7 @@ document.querySelectorAll('[data-fill]').forEach((b) =>
     [$('#email').value, $('#password').value] = DEMO[b.dataset.fill];
   }),
 );
+document.querySelectorAll('[data-fill]').forEach((b) => (b.disabled = false));
 if (params.get('admin')) [$('#email').value, $('#password').value] = DEMO.admin;
 
 $('#form').addEventListener('submit', (e) => {
