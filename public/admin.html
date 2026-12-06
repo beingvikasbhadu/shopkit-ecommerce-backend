@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · ShopKit</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6f5c'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<main>
+  <h1>Admin panel</h1>
+  <div class="alert warn" id="ro" hidden>Public demo: the admin panel is read-only. Run the project locally to try editing.</div>
+  <div class="stats" id="stats"></div>
+  <div class="tabs">
+    <button data-tab="orders" class="active">Orders</button>
+    <button data-tab="products">Products</button>
+  </div>
+  <section data-panel="orders" class="card table-wrap" id="orders"></section>
+  <section data-panel="products" class="card table-wrap" id="products" hidden></section>
+</main>
+<script type="module" src="/js/pages/admin.js"></script>
+</body>
+</html>

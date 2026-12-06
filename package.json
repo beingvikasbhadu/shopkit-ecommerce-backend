@@ -1,0 +1,27 @@
+{
+  "name": "shopkit-ecommerce-backend",
+  "version": "1.0.0",
+  "description": "E-commerce backend (auth, social login, cart, Stripe/PayPal checkout, orders, admin) wired into a plain HTML/CSS/JS storefront.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "reset-db": "node src/reset-db.js"
+  },
+  "engines": {
+    "node": ">=18.18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.10.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "nodemailer": "^10.6.4",
+    "stripe": "^23.2.0"
+  }
+}

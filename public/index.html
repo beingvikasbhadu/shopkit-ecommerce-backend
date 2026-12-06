@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop · ShopKit</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6f5c'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div>
+      <h1>A real store backend, wired into a plain HTML site</h1>
+      <p>Sign up with email or Google/Facebook, add products to your cart, pay through Stripe or PayPal (test mode), get an email confirmation and see your past orders.</p>
+      <div class="hint">Try it fast: <button type="button" id="demo-login">log in as the demo customer</button> · or see the <a href="/login.html?admin=1">admin panel</a></div>
+    </div>
+    <div class="features">
+      <div class="feature"><b>🔐 Secure auth</b>bcrypt passwords, httpOnly cookies, rate limits</div>
+      <div class="feature"><b>🌐 Social login</b>Google and Facebook (OAuth 2.0)</div>
+      <div class="feature"><b>🛒 Smart cart</b>Guest cart merges into your account on login</div>
+      <div class="feature"><b>💳 Payments</b>Stripe Checkout + webhooks, PayPal Orders API</div>
+      <div class="feature"><b>📧 Emails</b>Order confirmation after payment</div>
+      <div class="feature"><b>🧾 Orders</b>History, status tracking, admin panel</div>
+    </div>
+  </section>
+  <h2>Products</h2>
+  <div class="grid" id="products"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+</main>
+<script type="module" src="/js/pages/index.js"></script>
+</body>
+</html>

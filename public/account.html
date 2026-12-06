@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My account · ShopKit</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6f5c'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<main>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <h1 id="hello">My account</h1>
+    <button class="btn secondary sm" id="logout">Log out</button>
+  </div>
+  <div class="alert ok" id="welcome" hidden>You are logged in. Welcome!</div>
+  <div class="tabs" role="tablist">
+    <button data-tab="orders" class="active">Orders</button>
+    <button data-tab="profile">Profile</button>
+    <button data-tab="security">Password</button>
+    <button data-tab="inbox">Email inbox <span class="muted small">(demo)</span></button>
+  </div>
+  <section data-panel="orders" class="card" id="orders"></section>
+  <section data-panel="profile" class="card" hidden>
+    <form id="profile-form" style="max-width:520px">
+      <div class="alert" id="profile-msg" hidden></div>
+      <label for="p-email">Email</label>
+      <input id="p-email" disabled>
+      <label for="p-name">Full name</label>
+      <input id="p-name" name="name" required>
+      <label for="p-phone">Phone</label>
+      <input id="p-phone" name="phone" inputmode="tel">
+      <label for="p-address">Default shipping address</label>
+      <textarea id="p-address" name="address"></textarea>
+      <p class="small muted" id="linked"></p>
+      <button class="btn">Save changes</button>
+    </form>
+  </section>
+  <section data-panel="security" class="card" hidden>
+    <form id="pw-form" style="max-width:420px">
+      <div class="alert" id="pw-msg" hidden></div>
+      <div id="current-wrap">
+        <label for="current">Current password</label>
+        <input id="current" type="password" autocomplete="current-password">
+      </div>
+      <label for="new">New password</label>
+      <input id="new" type="password" autocomplete="new-password" minlength="8">
+      <button class="btn" style="margin-top:16px">Update password</button>
+    </form>
+  </section>
+  <section data-panel="inbox" hidden>
+    <p class="muted small">In this demo, emails the store sends you are shown here. In a live store they go to your real inbox (SMTP / SendGrid / Resend).</p>
+    <div id="emails"></div>
+  </section>
+</main>
+<script type="module" src="/js/pages/account.js"></script>
+</body>
+</html>
