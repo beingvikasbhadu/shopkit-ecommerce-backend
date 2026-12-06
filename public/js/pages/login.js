@@ -25,6 +25,7 @@ $('#form').addEventListener('submit', (e) => {
     }
   });
 });
+$('#form button').disabled = false; // enabled only once the handler above is attached
 
 await renderShell();
 const config = await getConfig();

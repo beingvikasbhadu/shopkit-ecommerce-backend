@@ -5,6 +5,7 @@ $('#demo-login').addEventListener('click', async () => {
   await mergeGuestCart();
   location.reload();
 });
+$('#demo-login').disabled = false;
 
 const me = await renderShell();
 if (me) $('.hint').hidden = true;
