@@ -4,6 +4,8 @@ A complete store backend (accounts, social login, cart, Stripe & PayPal checkout
 
 It shows how a finished static website can get a full e-commerce backend without being rebuilt.
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/beingvikasbhadu/shopkit-ecommerce-backend)
+
 ## Run it (2 minutes)
 
 ```bash
@@ -105,6 +107,8 @@ stripe listen --forward-to localhost:3000/api/webhooks/stripe
 
 ## Deploy
 
-Any Node host (Render, Railway, a VPS). Set `NODE_ENV=production`, `BASE_URL`, `JWT_SECRET` and `ADMIN_PASSWORD`. For a real store, set `DEMO_PAYMENTS=false` and point the database at a persistent disk (or switch to PostgreSQL).
+**Render (free):** click the button above. `render.yaml` sets everything up as a public demo (read-only admin, test gateway, random `JWT_SECRET`).
+
+Any other Node host (Railway, a VPS): set `NODE_ENV=production`, `BASE_URL`, `JWT_SECRET` and `ADMIN_PASSWORD`. For a real store, set `DEMO_PAYMENTS=false` and point the database at a persistent disk (or switch to PostgreSQL).
 
 > Selling inside India? New Stripe India accounts are invite-only and PayPal no longer handles domestic Indian payments. Razorpay or Cashfree plug into the same `services/payments/` interface.

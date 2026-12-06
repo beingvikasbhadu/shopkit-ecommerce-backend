@@ -9,7 +9,8 @@ const isProd = env.NODE_ENV === 'production';
 const config = {
   port,
   isProd,
-  baseUrl: (env.BASE_URL || `http://localhost:${port}`).replace(/\/$/, ''),
+  // Render sets RENDER_EXTERNAL_URL automatically, so BASE_URL is optional there.
+  baseUrl: (env.BASE_URL || env.RENDER_EXTERNAL_URL || `http://localhost:${port}`).replace(/\/$/, ''),
   jwtSecret: env.JWT_SECRET,
   dbFile: env.DB_FILE || path.join(__dirname, '..', 'data', 'shop.db'),
   currency: (env.CURRENCY || 'INR').toUpperCase(),

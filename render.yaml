@@ -1,0 +1,20 @@
+# One-click deploy on Render's free plan: https://render.com/deploy
+services:
+  - type: web
+    name: shopkit-demo
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_READ_ONLY
+        value: "true"
+      - key: DEMO_PAYMENTS
+        value: "true"

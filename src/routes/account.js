@@ -1,5 +1,6 @@
 const router = require('express').Router();
 const bcrypt = require('bcryptjs');
+const config = require('../config');
 const db = require('../db');
 const v = require('../util');
 const { requireAuth, publicUser } = require('../middleware/auth');
@@ -18,6 +19,8 @@ router.patch('/', (req, res) => {
 
 // Social-login users have no password yet; they can set one without giving a current password.
 router.post('/password', async (req, res) => {
+  // On the public demo, keep the shared demo login working for every visitor.
+  if (config.adminReadOnly && req.user.email === 'demo@shopkit.test') throw new v.HttpError(403, 'The shared demo account password cannot be changed. Create your own account to try this.');
   const next = v.password(req.body.newPassword);
   if (req.user.password_hash && !(await bcrypt.compare(String(req.body.currentPassword ?? ''), req.user.password_hash))) {
     throw new v.HttpError(400, 'Current password is incorrect');
